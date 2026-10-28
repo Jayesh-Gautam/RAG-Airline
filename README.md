@@ -139,7 +139,7 @@ cd frontend; npm install; npm run build; cd ..       # once (needs Node.js 20+)
 uvicorn aerofix.app.api:app --port 8000               # console + API at http://localhost:8000 (~40 s model load)
 ```
 
-Pages: Fault advisor (streamed cited summary; citations open the original report or the exact FAA PDF page), Feedback log, Model performance, Dataset, About. Demo deep links: `http://localhost:8000/?q=FWD%20lav%20smoke%20detector%20inop&family=B737&variant=737-800&tab=documents`, `http://localhost:8000/?page=performance`. API docs at `/docs`.
+Two dashboards from the same server: **http://localhost:8000/** is the presentation console (Fault advisor with explanations and an "Under the hood" tab, Feedback log, Model performance, Dataset, About); **http://localhost:8000/production** is the clean production app (Fault advisor and Feedback log only, no explanatory text, banner or under-the-hood details). Each sidebar links to the other. Demo deep links: `http://localhost:8000/?q=FWD%20lav%20smoke%20detector%20inop&family=B737&variant=737-800&tab=documents`, `http://localhost:8000/?page=performance`. API docs at `/docs`.
 
 **Streamlit app** (simpler, single page):
 
