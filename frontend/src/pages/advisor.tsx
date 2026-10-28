@@ -387,7 +387,7 @@ export default function AdvisorPage({ production = false }: { production?: boole
                 <SummaryCard advice={advice} onFinished={onFinished}
                              onCase={(n) => { const c = caseByNumber(n); if (c) setOpenCase(c.row_id) }}
                              onDoc={setOpenDoc} />
-                <div className="grid gap-6 lg:grid-cols-2">
+                <div className="grid gap-6 2xl:grid-cols-2">
                   <Card>
                     <CardHeader>
                       <CardTitle className="flex items-center gap-2"><Wrench className="size-4" /> Recommended corrective actions</CardTitle>

@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ExternalLink, FileText, Loader2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog'
@@ -15,10 +15,11 @@ export function StatCard({ label, value, hint, icon, children }: {
   return (
     <Card className="gap-2 py-4">
       <CardHeader className="px-4">
-        <CardDescription className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide">
+        {/* Not a CardDescription: the production view hides descriptions, but a stat must keep its label. */}
+        <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground uppercase">
           {icon}
           {label}
-        </CardDescription>
+        </div>
         <CardTitle className="text-xl leading-tight font-semibold tabular-nums">{value}</CardTitle>
       </CardHeader>
       {(hint || children) && (
